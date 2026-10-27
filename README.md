@@ -74,15 +74,18 @@ CI signs the OSTree repo and bundle with a GPG key you provide. The build script
 ### 1. Generate the key pair (no passphrase)
 
 ```bash
-gpg --batch --quick-gen-key "LearnHarness Flatpak CI <33004321+anthony1x6000@users.noreply.github.com>" rsa4096 sign never
+gpg --batch --pinentry-mode loopback --passphrase '' \
+  --quick-generate-key "LearnHarness Flatpak CI <33004321+anthony1x6000@users.noreply.github.com>" rsa4096 sign never
 ```
 
 (Or interactively: `gpg --full-generate-key` → RSA and RSA, 4096 bits, never expires, empty passphrase.)
+gpg also drops an auto-generated revocation certificate into `~/.gnupg/openpgp-revocs.d/` — keep it safe.
 
 ### 2. Export the public key and commit it to the repo root
 
 ```bash
-FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+FPR=$(gpg --list-secret-keys --with-colons '33004321+anthony1x6000@users.noreply.github.com' | awk -F: '/^fpr:/ {print $10; exit}')
+echo "Fingerprint: $FPR"
 gpg --armor --export "$FPR" > learnharness-public.gpg
 git add learnharness-public.gpg
 ```
@@ -93,9 +96,11 @@ The build script, repo-install test, and Pages deployment auto-detect this file;
 
 ```bash
 gpg --armor --export-secret-keys "$FPR" > GPG_PRIVATE_KEY.txt
+gh secret set GPG_PRIVATE_KEY < GPG_PRIVATE_KEY.txt
+rm GPG_PRIVATE_KEY.txt
 ```
 
-Then on GitHub: **Settings → Secrets and variables → Actions → New repository secret**, name `GPG_PRIVATE_KEY`, paste the file contents. Delete `GPG_PRIVATE_KEY.txt` afterwards. An optional `GPG_PASSPHRASE` secret is referenced by the workflows but unused by the scripts. Keep the private key out of the repo and out of commits.
+(Or on GitHub: **Settings → Secrets and variables → Actions → New repository secret**, name `GPG_PRIVATE_KEY`, paste the file contents.) An optional `GPG_PASSPHRASE` secret is referenced by the workflows but unused by the scripts. Keep the private key out of the repo and out of commits.
 
 ## License
 
