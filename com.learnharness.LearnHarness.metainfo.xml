@@ -7,7 +7,7 @@
   <developer id="io.github.amosblomqvist">
     <name>Amos Blomqvist</name>
   </developer>
-  <summary>An agent harness for learning: adaptive teaching, practice, and a persistent knowledge graph</summary>
+  <summary>An agent harness for learning: adaptive teaching, practice, and knowledge graphs</summary>
   
   <url type="homepage">https://learnharness.ai</url>
   <url type="bugtracker">https://github.com/amosblomqvist/learnharness/issues</url>
