@@ -1,0 +1,61 @@
+app-id: com.learnharness.LearnHarness
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: learnharness
+separate-locales: false
+build-options:
+  no-debuginfo: true
+  strip: true
+
+finish-args:
+  # Network access for BYOK LLM provider APIs, agent tools, and update checks
+  - --share=network
+  # IPC socket for X11/Wayland/Chromium communication
+  - --share=ipc
+  # Display servers (Wayland with fallback to X11)
+  - --socket=wayland
+  - --socket=fallback-x11
+  # Microphone for dictation
+  - --socket=pulseaudio
+  # Hardware acceleration
+  - --device=dri
+  # Filesystem access restricted strictly to ~/Downloads out-of-the-box
+  - --filesystem=xdg-download
+  # Wayland cursor scaling
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: learnharness
+    buildsystem: simple
+    build-commands:
+      - bash install-learnharness.sh
+
+    sources:
+      - type: file
+        path: install-learnharness.sh
+
+      - type: file
+        path: learnharness.sh
+
+      - type: file
+        path: com.learnharness.LearnHarness.desktop
+
+      - type: file
+        path: com.learnharness.LearnHarness.metainfo.xml
+
+      # x86_64 binary release source (deb)
+      - type: file
+        dest-filename: learnharness.deb
+        only-arches: [x86_64]
+        url: https://github.com/amosblomqvist/learnharness/releases/download/v0.3.8/LearnHarness-0.3.8-amd64.deb
+        sha512: b695102c38510097e9e4c73e4161149bd863ff949eb20900292f6b420d9262cf11f91778fe2734cd63c45c07c10d382524f13964d4816336edf57c4b578558b4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/amosblomqvist/learnharness/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          timestamp-query: .published_at
+          url-query: '"https://github.com/amosblomqvist/learnharness/releases/download/v" + $version + "/LearnHarness-" + $version + "-amd64.deb"'
+          is-main-source: true

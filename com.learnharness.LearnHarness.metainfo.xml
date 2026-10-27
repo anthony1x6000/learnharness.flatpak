@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.learnharness.LearnHarness</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <name>LearnHarness</name>
+  <developer id="io.github.amosblomqvist">
+    <name>Amos Blomqvist</name>
+  </developer>
+  <summary>An agent harness for learning: adaptive teaching, practice, and a persistent knowledge graph</summary>
+  
+  <url type="homepage">https://learnharness.ai</url>
+  <url type="bugtracker">https://github.com/amosblomqvist/learnharness/issues</url>
+  <url type="help">https://github.com/amosblomqvist/learnharness#readme</url>
+  <url type="vcs-browser">https://github.com/amosblomqvist/learnharness</url>
+  
+  <description>
+    <p>
+      LearnHarness is an agent harness for learning. It measures what you actually know,
+      plans around it, teaches with an AI tutor, then drills you until the knowledge sticks —
+      all backed by a persistent knowledge graph of your understanding.
+    </p>
+    <p>Key Features:</p>
+    <ul>
+      <li>Measure, plan, teach, practice loop driven by an AI agent tutor</li>
+      <li>Persistent knowledge graph that tracks what you know and what to review</li>
+      <li>Import your own notes and materials to learn from them</li>
+      <li>Bring your own key: connect 30+ LLM providers, or ChatGPT, Copilot, and Grok subscriptions</li>
+      <li>Dictation for hands-free answers</li>
+      <li>Local-first: learning records are plain files on your machine</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.learnharness.LearnHarness.desktop</launchable>
+  
+  <provides>
+    <binary>learnharness</binary>
+  </provides>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/amosblomqvist/learnharness/main/docs/assets/teaching-session.png</image>
+      <caption>Teaching session with the AI tutor</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/amosblomqvist/learnharness/main/docs/assets/knowledge-graph.png</image>
+      <caption>Persistent knowledge graph of your understanding</caption>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.3.8" date="2026-10-26">
+      <description>
+        <p>Bug-fix and security release: more reliable math and code rendering, isolated SVG figures, consistent PDF path handling, better recovery after failed submissions and interrupted streams, working automatic-update controls, subscription connections in browser/dev builds, and an explicit learner-facing message tool for Claude. Electron updated to 44.9.3 with a security fix.</p>
+      </description>
+    </release>
+  </releases>
+</component>

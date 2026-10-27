@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=LearnHarness
+Comment=An agent harness for learning: adaptive teaching, practice, and a persistent knowledge graph
+GenericName=AI Learning Tool
+Exec=learnharness %U
+Icon=com.learnharness.LearnHarness
+Type=Application
+StartupNotify=true
+StartupWMClass=LearnHarness
+Categories=Education;
+Keywords=learning;education;tutor;agent;study;flashcards;knowledge;ai;
